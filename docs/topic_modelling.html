@@ -78,9 +78,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-2ba0e918bc04ea163ebb544827b6889f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-c0d26587e49f789c48387e12dd5a8e50.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-2ba0e918bc04ea163ebb544827b6889f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-ff32b599f5096157a5cdc3a6a5db2356.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-73c6363e5af770365bee3339c12b6cb5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-ff32b599f5096157a5cdc3a6a5db2356.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -681,7 +681,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content">
+<main class="content" id="quarto-document-content">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -703,11 +703,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="start-here" class="level2 page-columns page-full" data-number="11.1">
+<section id="start-here" class="level2" data-number="11.1">
 <h2 data-number="11.1" class="anchored" data-anchor-id="start-here"><span class="header-section-number">11.1</span> Start here</h2>
 <p>This guide is for data scientists at SAMY who need to build a topic model, including people who have never built one before. By the end of it you should be able to take a cleaned social listening dataset and turn it into a labelled, checked topic model that is ready to hand to an R&amp;I analyst.</p>
 <p>It covers the whole pipeline the team uses in 2026:</p>
-<div class="tm-figure column-page" role="img" aria-label="The topic modelling pipeline: clean data, embed, cluster, health checks, label, diagnostic, handover.">
+<div class="tm-figure" role="img" aria-label="The topic modelling pipeline: clean data, embed, cluster, health checks, label, diagnostic, handover.">
   <div class="tm-pipeline">
     <div class="tm-card"><span class="tm-num">1</span><div class="tm-title">Clean data</div><p class="tm-desc">Spam, duplicates</p><span class="tm-tool tm-r">R</span></div>
     <div class="tm-card"><span class="tm-num">2</span><div class="tm-title">Embed</div><p class="tm-desc">EndpointR + bge-m3</p><span class="tm-tool tm-r">R</span></div>
@@ -790,17 +790,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section>
 </section>
-<section id="sec-tm-concepts" class="level2 page-columns page-full" data-number="11.2">
+<section id="sec-tm-concepts" class="level2" data-number="11.2">
 <h2 data-number="11.2" class="anchored" data-anchor-id="sec-tm-concepts"><span class="header-section-number">11.2</span> What is topic modelling?</h2>
 <section id="the-problem" class="level3">
 <h3 class="anchored" data-anchor-id="the-problem">The problem</h3>
 <p>A typical social listening project gives us tens of thousands of posts about a brand, a product or a theme. The client wants to know <strong>what people are talking about, and how much</strong>. Nobody can read 50,000 posts, so we group posts that say similar things, give each group a name, and count them. That is topic modelling.</p>
 <p>The result is a list of topics such as “Rising coffee prices” or “Choosing a first espresso machine”, each with a size, example posts and a few keywords. An R&amp;I analyst then turns that into insight for the client.</p>
 </section>
-<section id="how-it-works-in-five-steps" class="level3 page-columns page-full">
+<section id="how-it-works-in-five-steps" class="level3">
 <h3 class="anchored" data-anchor-id="how-it-works-in-five-steps">How it works, in five steps</h3>
 <p>The modern approach, and the one we use, is built on <strong>embeddings</strong>. You don’t need the maths to use it well, but you do need to know what each step does, because each one has its own way of going wrong.</p>
-<div class="tm-figure column-page" role="img" aria-label="Five steps: embed posts as numbers, reduce dimensions with UMAP, cluster with HDBSCAN and k-Means, describe clusters with keywords, label them with an LLM.">
+<div class="tm-figure" role="img" aria-label="Five steps: embed posts as numbers, reduce dimensions with UMAP, cluster with HDBSCAN and k-Means, describe clusters with keywords, label them with an LLM.">
   <div class="tm-steps">
     <div class="tm-card">
       <span class="tm-num">1</span><div class="tm-title">Embed</div>
@@ -817,7 +817,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </div>
     <div class="tm-card">
       <span class="tm-num">3</span><div class="tm-title">Cluster</div>
-      <div class="tm-pic"><svg viewbox="0 0 122 64" aria-hidden="true"><circle cx="21.2" cy="16.4" r="4" fill="#FF5D17"></circle><circle cx="24.1" cy="17.2" r="4" fill="#FF5D17"></circle><circle cx="18.2" cy="20.6" r="4" fill="#FF5D17"></circle><circle cx="33.5" cy="26.2" r="4" fill="#FF5D17"></circle><circle cx="30.8" cy="18.1" r="4" fill="#FF5D17"></circle><circle cx="26.7" cy="18.9" r="4" fill="#FF5D17"></circle><circle cx="20.1" cy="16.5" r="4" fill="#FF5D17"></circle><circle cx="56.9" cy="50.0" r="4" fill="#1C7E76"></circle><circle cx="67.9" cy="48.3" r="4" fill="#1C7E76"></circle><circle cx="67.4" cy="39.7" r="4" fill="#1C7E76"></circle><circle cx="58.6" cy="45.8" r="4" fill="#1C7E76"></circle><circle cx="66.2" cy="49.0" r="4" fill="#1C7E76"></circle><circle cx="68.8" cy="38.2" r="4" fill="#1C7E76"></circle><circle cx="63.9" cy="46.4" r="4" fill="#1C7E76"></circle><circle cx="96.1" cy="15.5" r="4" fill="#191970"></circle><circle cx="95.5" cy="14.3" r="4" fill="#191970"></circle><circle cx="103.8" cy="25.1" r="4" fill="#191970"></circle><circle cx="96.9" cy="17.2" r="4" fill="#191970"></circle><circle cx="103.4" cy="21.0" r="4" fill="#191970"></circle><circle cx="102.9" cy="24.9" r="4" fill="#191970"></circle><circle cx="96.2" cy="18.8" r="4" fill="#191970"></circle><circle cx="10" cy="50" r="3.4" fill="none" stroke="#9a9a9a" stroke-width="1.2"></circle><circle cx="48" cy="12" r="3.4" fill="none" stroke="#9a9a9a" stroke-width="1.2"></circle><circle cx="84" cy="50" r="3.4" fill="none" stroke="#9a9a9a" stroke-width="1.2"></circle><circle cx="112" cy="44" r="3.4" fill="none" stroke="#9a9a9a" stroke-width="1.2"></circle><circle cx="40" cy="56" r="3.4" fill="none" stroke="#9a9a9a" stroke-width="1.2"></circle><circle cx="76" cy="8" r="3.4" fill="none" stroke="#9a9a9a" stroke-width="1.2"></circle><text x="112" y="60" font-size="7" fill="#707070" text-anchor="end">○ noise</text></svg></div>
+      <div class="tm-pic"><svg viewbox="0 0 122 64" aria-hidden="true"><circle cx="21.2" cy="16.4" r="3" fill="#FF5D17"></circle><circle cx="24.1" cy="17.2" r="3" fill="#FF5D17"></circle><circle cx="18.2" cy="20.6" r="3" fill="#FF5D17"></circle><circle cx="33.5" cy="26.2" r="3" fill="#FF5D17"></circle><circle cx="30.8" cy="18.1" r="3" fill="#FF5D17"></circle><circle cx="26.7" cy="18.9" r="3" fill="#FF5D17"></circle><circle cx="20.1" cy="16.5" r="3" fill="#FF5D17"></circle><circle cx="56.9" cy="50.0" r="3" fill="#1C7E76"></circle><circle cx="67.9" cy="48.3" r="3" fill="#1C7E76"></circle><circle cx="67.4" cy="39.7" r="3" fill="#1C7E76"></circle><circle cx="58.6" cy="45.8" r="3" fill="#1C7E76"></circle><circle cx="66.2" cy="49.0" r="3" fill="#1C7E76"></circle><circle cx="68.8" cy="38.2" r="3" fill="#1C7E76"></circle><circle cx="63.9" cy="46.4" r="3" fill="#1C7E76"></circle><circle cx="96.1" cy="15.5" r="3" fill="#191970"></circle><circle cx="95.5" cy="14.3" r="3" fill="#191970"></circle><circle cx="103.8" cy="25.1" r="3" fill="#191970"></circle><circle cx="96.9" cy="17.2" r="3" fill="#191970"></circle><circle cx="103.4" cy="21.0" r="3" fill="#191970"></circle><circle cx="102.9" cy="24.9" r="3" fill="#191970"></circle><circle cx="96.2" cy="18.8" r="3" fill="#191970"></circle><circle cx="10" cy="50" r="2.6" fill="none" stroke="#9a9a9a" stroke-width="1"></circle><circle cx="48" cy="12" r="2.6" fill="none" stroke="#9a9a9a" stroke-width="1"></circle><circle cx="84" cy="50" r="2.6" fill="none" stroke="#9a9a9a" stroke-width="1"></circle><circle cx="112" cy="44" r="2.6" fill="none" stroke="#9a9a9a" stroke-width="1"></circle><circle cx="40" cy="56" r="2.6" fill="none" stroke="#9a9a9a" stroke-width="1"></circle><circle cx="76" cy="8" r="2.6" fill="none" stroke="#9a9a9a" stroke-width="1"></circle><text x="112" y="60" font-size="7" fill="#707070" text-anchor="end">○ noise</text></svg></div>
       <p class="tm-desc">HDBSCAN and k-Means group nearby posts. Some are left as noise.</p>
     </div>
     <div class="tm-card">
@@ -1703,22 +1703,50 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="tm-caption">Illustrative example. Each bar is one subtopic, split by where its posts fall among the k-Means parents.</div>
 </div>
 <p>Spanning subtopics cause trouble later. The labelling skill has to put each subtopic under one parent, so posts that k-Means put elsewhere end up under a parent they don’t belong to, and the diagnostic flags them as <em>Subtopic under several parents</em> (<a href="#sec-tm-handover" class="quarto-xref"><span>Section 11.10</span></a>). A good <code>K</code> keeps them to a minimum.</p>
-<p>Run this for each candidate from step 1:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> share_nested(k, threshold<span class="op">=</span><span class="fl">0.8</span>):</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    parents <span class="op">=</span> KMeans(n_clusters<span class="op">=</span>k, random_state<span class="op">=</span>RANDOM_STATE, n_init<span class="op">=</span><span class="dv">3</span>).fit_predict(embeddings)</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    nest <span class="op">=</span> pd.crosstab(df[<span class="st">'topic'</span>], parents)[<span class="kw">lambda</span> t: t.index <span class="op">!=</span> <span class="op">-</span><span class="dv">1</span>]</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (nest.<span class="bu">max</span>(axis<span class="op">=</span><span class="dv">1</span>) <span class="op">/</span> nest.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>) <span class="op">&gt;=</span> threshold).mean()</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> [<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">8</span>]:   <span class="co"># ← your range from the elbow plot (4–8 for the final model)</span></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'K = </span><span class="sc">{</span>k<span class="sc">:&gt;2}</span><span class="ss">: </span><span class="sc">{</span>share_nested(k)<span class="sc">:.0%}</span><span class="ss"> of subtopics nested'</span>)</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Example output:</span></span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="co"># K = 4: 54% of subtopics nested</span></span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="co"># K = 5: 60% of subtopics nested</span></span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="co"># K = 6: 66% of subtopics nested</span></span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="co"># K = 7: 62% of subtopics nested</span></span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="co"># K = 8: 64% of subtopics nested</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Here <code>K = 6</code> stands out, so it’s the one to check first.</p>
+<p>Run this for each candidate from step 1. It fits k-Means with that <code>K</code> on a copy of the data, then reports how well the subtopics nest and where the noise sits:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> nesting_report(k):</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> df.assign(kmeans_cluster<span class="op">=</span>KMeans(n_clusters<span class="op">=</span>k, random_state<span class="op">=</span>RANDOM_STATE, n_init<span class="op">=</span><span class="dv">3</span>).fit_predict(embeddings))</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    non_noise <span class="op">=</span> d[d[<span class="st">'topic'</span>] <span class="op">!=</span> <span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    nest <span class="op">=</span> pd.crosstab(non_noise[<span class="st">'topic'</span>], non_noise[<span class="st">'kmeans_cluster'</span>])</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    purity <span class="op">=</span> nest.<span class="bu">max</span>(axis<span class="op">=</span><span class="dv">1</span>) <span class="op">/</span> nest.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'</span><span class="ch">\n</span><span class="ss">=== K = </span><span class="sc">{</span>k<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'Subtopics nested (80%+ in one parent): </span><span class="sc">{</span>(purity <span class="op">&gt;=</span> <span class="fl">0.8</span>)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss"> of </span><span class="sc">{</span><span class="bu">len</span>(purity)<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'Purity: weighted </span><span class="sc">{</span>nest<span class="sc">.</span><span class="bu">max</span>(axis<span class="op">=</span><span class="dv">1</span>)<span class="sc">.</span><span class="bu">sum</span>() <span class="op">/</span> nest<span class="sc">.</span>values<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:.1%}</span><span class="ss">, '</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f'median </span><span class="sc">{</span>purity<span class="sc">.</span>median()<span class="sc">:.1%}</span><span class="ss">, min </span><span class="sc">{</span>purity<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:.1%}</span><span class="ss">'</span>)</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">'</span><span class="ch">\n</span><span class="st">Where noise posts sit, by parent:'</span>)</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(d.loc[d[<span class="st">'topic'</span>] <span class="op">==</span> <span class="op">-</span><span class="dv">1</span>, <span class="st">'kmeans_cluster'</span>].value_counts().sort_index().to_string())</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> [<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">8</span>]:   <span class="co"># ← your range from the elbow plot (4–8 for the final model)</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    nesting_report(k)</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Example output (two of the five candidates):</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a><span class="co"># === K = 5</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Subtopics nested (80%+ in one parent): 29 of 48</span></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Purity: weighted 82.4%, median 83.0%, min 44.1%</span></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Where noise posts sit, by parent:</span></span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a><span class="co"># kmeans_cluster</span></span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a><span class="co"># 0    1630</span></span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a><span class="co"># 1     410</span></span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a><span class="co"># 2    2985</span></span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a><span class="co"># 3     520</span></span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a><span class="co"># 4     905</span></span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a><span class="co"># === K = 6</span></span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a><span class="co"># Subtopics nested (80%+ in one parent): 32 of 48</span></span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a><span class="co"># Purity: weighted 85.1%, median 86.2%, min 47.5%</span></span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a><span class="co"># ...</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>How to read it:</p>
+<ul>
+<li><strong>Subtopics nested:</strong> how many subtopics have 80% or more of their posts in one parent. This is the main number to compare between candidates.</li>
+<li><strong>Purity:</strong> <em>weighted</em> is the share of all subtopic posts that sit in their subtopic’s main parent, so big subtopics count for more. <em>Median</em> is the typical subtopic. <em>Min</em> is the worst-fitting subtopic: read its posts to see why it’s split.</li>
+<li><strong>Where noise posts sit:</strong> if one parent holds most of the noise, it’s probably the vague, catch-all part of the conversation. That’s normal, but it’s worth knowing when you label it. If the noise moves around a lot between candidates, the parents themselves are unstable at that <code>K</code>.</li>
+</ul>
+<p>In the example, <code>K = 6</code> nests more subtopics and has higher purity than <code>K = 5</code>, so it’s the one to check first.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1733,6 +1761,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Don’t pick on this number alone. A larger <code>K</code> makes smaller parents, which can raise the share without giving an analyst better parents. If two candidates are close, prefer the smaller one.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>If every <code>K</code> nests badly, look at the subtopics
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If purity is very low and only a small share of subtopics have 80% or more of their posts in one parent <strong>for every <code>K</code> you try</strong>, far below the two thirds mentioned above, the problem is probably the subtopics, not the choice of <code>K</code>. Changing <code>K</code> won’t fix it.</p>
+<p>HDBSCAN may be grouping posts by something other than what they’re about, such as near-duplicates, language or one prolific author. Or its settings may be cutting themes into fragments that sit between parents. Read samples from the worst-fitting subtopics, check the data prep (<a href="#sec-tm-data-prep" class="quarto-xref"><span>Section 11.4</span></a>), then refit the subtopics with different settings (<a href="#sec-tm-tuning" class="quarto-xref"><span>Section 11.8</span></a>) and repeat steps 1 and 2.</p>
+</div>
+</div>
 </section>
 <section id="step-3-read-samples-and-fit-the-final-model" class="level4">
 <h4 class="anchored" data-anchor-id="step-3-read-samples-and-fit-the-final-model">Step 3: read samples and fit the final model</h4>
@@ -1962,7 +2004,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Save a summary</strong> to <code>&lt;name&gt;_noise_k.csv</code>: one row per parent with its noise count, the <code>K</code> fitted (<code>k_fit</code>), the groups kept after folding (<code>k</code>), their sizes, and <code>min_size</code>. The labelling skill reads <code>min_size</code> from this file, so it drops exactly the groups the notebook considered too small.</li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1971,7 +2013,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>That’s what an earlier version did, and it backfired. A handful of outlying posts would force <code>K</code> down for the whole parent, making every group bigger: one parent went from 12 groups to 6. Bigger groups are less likely to have one theme as their majority, so fewer themes got rescued. Fitting once at the target <code>K</code> and folding in the small clusters keeps the rest at the right size, and it’s faster.</p>
 </div>
@@ -2637,10 +2679,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>For more detail, see the <em>Labelling Topics Guide</em> in the <a href="https://github.com/benjessup-samy/SAMY-DS-Skills">SAMY-DS-Skills</a> repo.</p>
 </section>
 </section>
-<section id="sec-tm-handover" class="level2 page-columns page-full" data-number="11.10">
+<section id="sec-tm-handover" class="level2" data-number="11.10">
 <h2 data-number="11.10" class="anchored" data-anchor-id="sec-tm-handover"><span class="header-section-number">11.10</span> Diagnostic and handover with the <code>topic-model-handover</code> skill</h2>
 <p>The <code>topic-model-handover</code> skill runs after labelling. It has two modes, and you use both:</p>
-<div class="tm-figure column-page" role="img" aria-label="Labelled model, then a loop of diagnostic and fix until clean, then handover draft, you write the TODOs, final render to R&amp;I.">
+<div class="tm-figure" role="img" aria-label="Labelled model, then a loop of diagnostic and fix until clean, then handover draft, you write the TODOs, final render to R&amp;I.">
   <div class="tm-handover">
     <div class="tm-card"><span class="tm-num">1</span><div class="tm-title">Labelled model</div><p class="tm-desc">From the labelling skill</p></div>
     <div class="tm-loopbox">

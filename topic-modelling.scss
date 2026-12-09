@@ -17,6 +17,7 @@ $tm-py: #191970;
 $tm-cc: #FF5D17;
 
 .tm-figure {
+  container-type: inline-size;     /* lets the diagrams respond to their own width (see below) */
   margin: 1.75rem 0 2rem;
   color: $tm-ink;
   font-size: 0.9rem;
@@ -258,9 +259,23 @@ $tm-cc: #FF5D17;
 .tm-loopbox-label::before { content: "↺ "; font-size: 0.95rem; }
 .tm-card.tm-you { border-top-color: $tm-accent; background: $tm-tint; }
 
-/* ---- narrow screens: stack everything vertically ---- */
+/* ---- fitting the text column ----
+   These respond to the diagram's own width, not the window's: the text column sits between
+   two sidebars, so it is much narrower than the window. */
 
-@media (max-width: 860px) {
+/* A typical desktop text column (about 750px): tighten the cards so the rows still fit. */
+@container (max-width: 900px) {
+  .tm-pipeline { column-gap: 0.85rem; }
+  .tm-pipeline .tm-card { padding: 0.5rem 0.45rem 0.55rem; }
+  .tm-steps, .tm-handover { gap: 1.1rem; }
+  .tm-title { font-size: 0.8rem; }
+  .tm-desc { font-size: 0.74rem; overflow-wrap: anywhere; }
+  .tm-loop { font-size: 0.64rem; padding: 0.1rem 0.3rem; }
+  .tm-loopbox-label { font-size: 0.64rem; }
+}
+
+/* Narrow columns: stack everything vertically. */
+@container (max-width: 640px) {
   .tm-pipeline, .tm-steps, .tm-handover { grid-template-columns: 1fr; row-gap: 1.4rem; }
   .tm-pipeline .tm-card:not(:nth-child(7))::after,
   .tm-steps .tm-card:not(:last-child)::after,
